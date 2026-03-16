@@ -16,7 +16,7 @@ const Sidebar = () => {
                     animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                     transition={{ duration: 0.6, delay: 0.2 }}
                     className="text-2xl font-black tracking-tight leading-none mb-1"
-                >CYCLE SENTRY</motion.h2>
+                >CYCLE SECURITY</motion.h2>
                 <motion.p
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
