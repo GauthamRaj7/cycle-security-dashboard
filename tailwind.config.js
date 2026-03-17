@@ -30,6 +30,15 @@ export default {
         wide: '.05em',
         wider: '.1em',
         widest: '.15em',
+      },
+      keyframes: {
+        shimmer: {
+          '0%': { transform: 'translateX(-150%) skewX(-20deg)' },
+          '100%': { transform: 'translateX(150%) skewX(-20deg)' },
+        }
+      },
+      animation: {
+        shimmer: 'shimmer 1.5s infinite',
       }
     },
   },

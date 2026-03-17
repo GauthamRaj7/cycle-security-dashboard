@@ -54,21 +54,31 @@ const Sidebar = () => {
                 </motion.div>
 
                 {/* Signal Strength */}
-                <div className="mt-8">
+                <motion.div
+                    className="mt-8 cursor-pointer group flex flex-col items-start"
+                    whileHover="hover"
+                >
                     <p className="text-cycle-textMuted text-[10px] font-bold tracking-widest mb-2 flex items-center gap-1.5"><span className="text-[8px] text-cycle-accent">●</span> SIGNAL STRENGTH</p>
-                    <div className="flex gap-1 h-8 w-24">
+                    <div className="flex gap-1 h-8 w-24 items-end">
                         {[1, 2, 3, 4].map((_, index) => (
                             <motion.div
                                 key={index}
                                 initial={{ scaleY: 0 }}
-                                animate={{ scaleY: 1 }}
-                                whileHover={{ scaleY: index < 3 ? 1.1 : 1, backgroundColor: index < 3 ? '#34d399' : '#e5e7eb' }}
-                                transition={{ delay: 0.8 + (index * 0.1), type: "spring", stiffness: 400, damping: 15 }}
-                                className={`flex-1 origin-bottom ${index < 3 ? 'bg-cycle-accent' : 'bg-gray-200'}`}
+                                animate={{
+                                    scaleY: 1,
+                                    backgroundColor: index < 3 ? '#10B981' : '#e5e7eb',
+                                    transition: { duration: 0.15, ease: "easeOut" } // Fast snap back
+                                }}
+                                whileHover={{
+                                    scaleY: index < 3 ? 1.4 : 1.2,
+                                    backgroundColor: index < 3 ? '#34d399' : '#d1d5db',
+                                    transition: { duration: 0.2, ease: "easeOut", delay: index * 0.03 } // Smooth stagger up
+                                }}
+                                className={`flex-1 w-full h-[80%] origin-bottom rounded-[2px]`}
                             ></motion.div>
                         ))}
                     </div>
-                </div>
+                </motion.div>
 
             </div>
         </motion.aside>

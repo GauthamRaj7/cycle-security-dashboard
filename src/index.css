@@ -6,7 +6,8 @@
 
 @layer base {
   body {
-    @apply font-saira uppercase;
+    font-family: theme('fontFamily.saira'), sans-serif;
+    text-transform: uppercase;
     background-color: #0F172A;
     color: #1E293B;
     margin: 0;
@@ -45,6 +46,16 @@
   animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+@keyframes shimmer {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+
+  100% {
+    transform: translateX(150%) skewX(-20deg);
+  }
+}
+
 .glass-panel {
   background-color: theme('colors.cycle.panel');
   border-radius: 16px;
@@ -77,9 +88,10 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  @apply bg-cycle-border rounded-full;
+  background-color: theme('colors.cycle.border');
+  border-radius: 9999px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  @apply bg-cycle-textMuted;
+  background-color: theme('colors.cycle.textMuted');
 }
