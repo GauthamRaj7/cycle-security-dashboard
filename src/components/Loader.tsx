@@ -9,20 +9,26 @@ export default function Loader({ onComplete }: { onComplete: () => void }) {
 
     useEffect(() => {
         // Create an animation that has anticipation (starts fast, slows down, then finishes)
-        // Create an animation that has anticipation (starts fast, slows down, then finishes)
         const controls = animate(progressValue, 100, {
             duration: 3.5, // slightly longer overall duration
             ease: [0.8, 0, 0.2, 1], // Slow start (anticipation), rushes through middle, then slow finish
             onUpdate: (latest) => {
-                setProgress(latest);
-            },
-            onComplete: () => {
-                setTimeout(onComplete, 400); // Small pause at 100% before transitioning
+                setProgress(Math.floor(latest));
             }
         });
 
         return () => controls.stop();
-    }, [progressValue, onComplete]);
+    }, [progressValue]);
+
+    // Safety fallback: Once visual progress hits 100, wait a moment and trigger completion
+    useEffect(() => {
+        if (progress >= 100) {
+            const timeout = setTimeout(() => {
+                onComplete();
+            }, 400);
+            return () => clearTimeout(timeout);
+        }
+    }, [progress, onComplete]);
 
     return (
         <motion.div
